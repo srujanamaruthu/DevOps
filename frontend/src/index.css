@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Google Liquid Glass Palette */
+  --primary: #4285F4;
+  --secondary: #EA4335;
+  --success: #34A853;
+  --warning: #FBBC05;
+  --background: #ffffff;
+  --text: #202124;
+  --glass: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #f0f4f8;
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Liquid Gradient Background */
+  background:
+    radial-gradient(circle at 15% 50%, rgba(66, 133, 244, 0.15), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(234, 67, 53, 0.15), transparent 25%),
+    radial-gradient(circle at 50% 80%, rgba(52, 168, 83, 0.15), transparent 25%),
+    radial-gradient(circle at 50% 20%, rgba(251, 188, 5, 0.15), transparent 25%);
+  background-attachment: fixed;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.02),
+    0 12px 16px rgba(0, 0, 0, 0.04),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 8px 12px rgba(0, 0, 0, 0.03),
+    0 20px 24px rgba(0, 0, 0, 0.06);
+}
+
+.btn {
+  padding: 0.85rem 1.75rem;
+  border-radius: 50px;
+  /* Pill shape */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+}
+
+.btn-primary:hover {
+  background: #3367D6;
+  box-shadow: 0 6px 16px rgba(66, 133, 244, 0.4);
+  transform: scale(1.02);
+}
+
+.input-field {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.input-field:focus {
+  outline: none;
+  background: white;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.1);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Specific Liquid Effects */
+.liquid-blobs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.6;
+}
+
+h1,
+h2,
+h3 {
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
